@@ -80,7 +80,7 @@ dependencies = [
     { name = "fastapi", extra = ["standard"] },
     { name = "pre-commit" },
     { name = "ruff" },
-    { name = "uvicorn" },
+    { name = "uvicorn", extra = ["standard"] },
 ]
 
 [package.metadata]
@@ -88,7 +88,7 @@ requires-dist = [
     { name = "fastapi", extras = ["standard"], specifier = ">=0.120.4" },
     { name = "pre-commit", specifier = ">=4.3.0" },
     { name = "ruff", specifier = ">=0.14.3" },
-    { name = "uvicorn", specifier = ">=0.38.0" },
+    { name = "uvicorn", extras = ["standard"], specifier = ">=0.38.0" },
 ]
 
 [[package]]
