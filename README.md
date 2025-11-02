@@ -8,16 +8,16 @@ Built with **FastAPI**, **PostgreSQL**, and **Docker**, it provides a modular, s
 
 ## 🚀 Tech Stack
 
-| Layer | Technology |
-|-------|-------------|
-| **Framework** | [FastAPI](https://fastapi.tiangolo.com/) |
-| **Database** | PostgreSQL |
-| **Migrations** | Alembic |
-| **Cache / Queue** | Redis |
+| Layer | Technology                                                     |
+|-------|----------------------------------------------------------------|
+| **Framework** | [FastAPI](https://fastapi.tiangolo.com/)                       |
+| **Database** | PostgreSQL (planned)                                            |
+| **Migrations** | Alembic                                                        |
+| **Cache / Queue** | Redis (planned)                                                            |
 | **Environment Management** | [pyenv](https://github.com/pyenv/pyenv), [uv](https://docs.astral.sh/uv/) |
-| **Containerization** | Docker & Docker Compose |
-| **Code Quality** | Ruff, Black, isort, mypy, pre-commit |
-| **CI/CD** | GitHub Actions (planned) |
+| **Containerization** | Docker & Docker Compose                                        |
+| **Code Quality** | Ruff, mypy, pre-commit                                    |
+| **CI/CD** | GitHub Actions (planned)                                       |
 
 ---
 
@@ -25,5 +25,11 @@ Built with **FastAPI**, **PostgreSQL**, and **Docker**, it provides a modular, s
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/<your-org>/craftbase.git
-cd craftbase
+    git clone https://github.com/<your-org>/craftbase.git
+    cd craftbase
+```
+
+### 2. Run
+```bash
+  make build
+```
