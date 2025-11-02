@@ -1,0 +1,54 @@
+# These are some examples of commonly ignored file patterns.
+# You should customize this list as applicable to your project.
+# Learn more about .gitignore:
+#     https://www.atlassian.com/git/tutorials/saving-changes/gitignore
+
+# Node artifact files
+node_modules/
+dist/
+
+# Compiled Java class files
+*.class
+
+# Compiled Python bytecode
+*.py[cod]
+
+# Project
+*.egg-info
+*.pot
+*.py[co]
+*.log
+*.env
+.tox/
+__pycache__
+.pytest_cache/
+MANIFEST
+log/
+instance/
+dist/
+build/
+tmp/
+var/
+
+# IDE
+.idea
+
+# Redis
+dump.rdb
+
+# System
+.DS_Store
+.env
+.python-version
+/resources/firebase/firebase-config.json
+/resources/firebase/nzdpu_service_account_keys.json
+
+# vscode settings
+.vscode
+
+# log dir
+!.keep
+logs/
+.benchmarks
+.nox
+.venv
