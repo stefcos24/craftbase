@@ -4,14 +4,22 @@ version = "0.1.0"
 description = "Add your description here"
 requires-python = ">=3.13"
 dependencies = [
+    "aiosqlite>=0.21.0",
     "alembic>=1.17.1",
     "asyncpg>=0.30.0",
+    "bcrypt==4.3.0",
+    "email-validator>=2.3.0",
     "fastapi[standard]>=0.120.4",
     "greenlet>=3.2.4",
+    "httpx>=0.28.1",
+    "passlib[bcrypt]>=1.7.4",
     "pre-commit>=4.3.0",
     "psycopg[binary]>=3.2.12",
     "pydantic>=2.12.3",
     "pydantic-settings>=2.11.0",
+    "pytest>=8.4.2",
+    "pytest-asyncio>=1.2.0",
+    "python-jose[cryptography]>=3.5.0",
     "ruff>=0.14.3",
     "sqlalchemy>=2.0.44",
     "uvicorn[standard]>=0.38.0",
