@@ -1,8 +1,46 @@
 services:
-  craftbase-api:
-    build: .
-    container_name: craftbase-api
+  db:
+    image: postgres:16
+    container_name: craftbase_db
+    environment:
+      POSTGRES_DB: craftbase
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
     ports:
-      - "8000:8000"
+      - "5433:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  migrate:
+    build: .
+    container_name: craftbase_migrate
+    command: uv run alembic upgrade head
     volumes:
       - .:/app
+      - craftbase_venv:/app/.venv
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@db:5432/craftbase
+    depends_on:
+      - db
+
+  craftbase-backend:
+    build: .
+    container_name: craftbase_backend
+    command: uv run uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    volumes:
+      - .:/app
+      - craftbase_venv:/app/.venv
+    ports:
+      - "8000:8000"
+    environment:
+      UV_NO_SYNC: 1
+      UV_PROJECT_ENV: /app/.venv
+      UV_HTTP_TIMEOUT: 120
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@db:5432/craftbase
+    depends_on:
+      - db
+      - migrate
+
+volumes:
+  pg_data:
+  craftbase_venv:
