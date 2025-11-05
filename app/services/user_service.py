@@ -4,7 +4,9 @@ from fastapi import HTTPException, status
 
 from app.models.user import User
 from app.schemas.user import UserCreate
-from app.core.security import hash_password, create_access_token
+from app.core.security import hash_password, create_access_token, \
+    verify_password, create_refresh_token
+
 
 class UserService:
     @staticmethod
@@ -27,3 +29,21 @@ class UserService:
 
         token = create_access_token({"sub": user.email})
         return {"user": user, "token": token}
+
+    @staticmethod
+    async def login_user(email: str, password: str, db: AsyncSession):
+        result = await db.execute(select(User).where(User.email == email))
+        user = result.scalars().first()
+        if not user or not verify_password(password, user.password):
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="Invalid email or password",
+            )
+        access_token = create_access_token({"sub": user.email})
+        refresh_token = create_refresh_token({"sub": user.email})
+
+        return {
+            "user": user,
+            "access_token": access_token,
+            "refresh_token": refresh_token,
+        }

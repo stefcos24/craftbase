@@ -3,7 +3,8 @@ from pydantic_settings import BaseSettings
 class Settings(BaseSettings):
     secret_key: str
     algorithm: str
-    expiration_token_lifetime: int
+    expiration_token_lifetime: int = 15
+    refresh_token_lifetime_days: int = 7
     database_url: str
     sync_database_url: str
     test_database_url: str

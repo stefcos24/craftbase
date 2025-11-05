@@ -5,11 +5,12 @@ from httpx import AsyncClient, ASGITransport
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession
 from sqlalchemy.orm import sessionmaker
 
+from app.core.security import hash_password
 from app.main import app
 from app.db.session import get_db
 from app.db.base import Base
 from app.core.config import settings
-
+from app.models.user import User
 
 engine_test = create_async_engine(settings.test_database_url, future=True)
 TestingSessionLocal = sessionmaker(
@@ -51,3 +52,28 @@ async def client():
     transport = ASGITransport(app=app)
     async with AsyncClient(transport=transport, base_url="http://test") as c:
         yield c
+
+
+@pytest.fixture
+def create_test_user(db_session: AsyncSession):
+    """Fixture that returns a function for creating test users."""
+    async def _create_user(
+        email: str = "user@example.com",
+        password: str = "password123",
+        first_name: str = "Test",
+        last_name: str = "User",
+        role: str = "customer",
+    ):
+        user = User(
+            email=email,
+            password=hash_password(password),
+            first_name=first_name,
+            last_name=last_name,
+            role=role,
+        )
+        db_session.add(user)
+        await db_session.commit()
+        await db_session.refresh(user)
+        return user
+
+    return _create_user

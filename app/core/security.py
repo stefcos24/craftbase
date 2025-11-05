@@ -7,19 +7,29 @@ from app.core.config import settings
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 def hash_password(password: str) -> str:
+    """Hash a password safely, with pre-hashing for long inputs."""
     password_bytes = password.encode("utf-8")
     if len(password_bytes) > 72:
         password = hashlib.sha256(password_bytes).hexdigest()
     return pwd_context.hash(password)
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
+    """Verify password matches the stored hash."""
     password_bytes = plain_password.encode("utf-8")
     if len(password_bytes) > 72:
         plain_password = hashlib.sha256(password_bytes).hexdigest()
     return pwd_context.verify(plain_password, hashed_password)
 
 def create_access_token(data: dict, expires_delta: timedelta | None = None) -> str:
+    """Create short-lived JWT access token."""
     to_encode = data.copy()
     expire = datetime.utcnow() + (expires_delta or timedelta(minutes=settings.expiration_token_lifetime))
+    to_encode.update({"exp": expire})
+    return jwt.encode(to_encode, settings.secret_key, algorithm=settings.algorithm)
+
+def create_refresh_token(data: dict, expires_delta: timedelta | None = None) -> str:
+    """Create longer-lived JWT refresh token."""
+    to_encode = data.copy()
+    expire = datetime.utcnow() + (expires_delta or timedelta(days=settings.refresh_token_lifetime_days))
     to_encode.update({"exp": expire})
     return jwt.encode(to_encode, settings.secret_key, algorithm=settings.algorithm)
