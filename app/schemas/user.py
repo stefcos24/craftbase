@@ -1,13 +1,13 @@
 from pydantic import BaseModel, EmailStr, constr
-from typing import Optional, Literal
+from typing import Literal
 
 from app.core.enums import UserRole
 
 
 class UserBase(BaseModel):
     email: EmailStr
-    first_name: Optional[str] = None
-    last_name: Optional[str] = None
+    first_name: str | None = None
+    last_name: str | None = None
     role: Literal[UserRole.CUSTOMER.value, UserRole.CONTRACTOR.value]
 
 

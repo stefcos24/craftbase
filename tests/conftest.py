@@ -53,7 +53,6 @@ async def client():
     async with AsyncClient(transport=transport, base_url="http://test") as c:
         yield c
 
-
 @pytest.fixture
 def create_test_user(db_session: AsyncSession):
     """Fixture that returns a function for creating test users."""
