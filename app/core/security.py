@@ -1,8 +1,9 @@
 import hashlib
 from datetime import datetime, timedelta
 from passlib.context import CryptContext
-from jose import jwt
+from jose import jwt, JWTError
 from app.core.config import settings
+from app.schemas.token import TokenData
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
@@ -33,3 +34,15 @@ def create_refresh_token(data: dict, expires_delta: timedelta | None = None) -> 
     expire = datetime.utcnow() + (expires_delta or timedelta(days=settings.refresh_token_lifetime_days))
     to_encode.update({"exp": expire})
     return jwt.encode(to_encode, settings.secret_key, algorithm=settings.algorithm)
+
+def verify_access_token(token: str) -> TokenData:
+    """Verify JWT access token."""
+    try:
+        payload = jwt.decode(token, settings.secret_key, algorithms=[settings.algorithm])
+        user_id: str = payload.get("sub")
+        role: str = payload.get("role")
+        if user_id is None:
+            raise JWTError("Invalid token payload")
+        return TokenData(user_id=user_id, role=role)
+    except JWTError as e:
+        raise JWTError(f"Token validation failed: {e}")
