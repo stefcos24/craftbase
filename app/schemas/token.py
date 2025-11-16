@@ -1,3 +1,5 @@
+from uuid import UUID
+
 from pydantic import BaseModel
 
 from app.schemas.user import UserOut
@@ -10,5 +12,5 @@ class TokenResponse(BaseModel):
 
 
 class TokenData(BaseModel):
-    user_id: str
+    user_id: UUID
     role: str | None = None

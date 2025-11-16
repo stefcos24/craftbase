@@ -8,6 +8,8 @@ class Settings(BaseSettings):
     database_url: str
     sync_database_url: str
     test_database_url: str
+    admin_email: str
+    admin_password: str
     class Config:
         env_file = ".env"
 

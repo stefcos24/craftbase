@@ -1,25 +1,29 @@
 from fastapi import Depends, HTTPException, status
-from fastapi.security import OAuth2PasswordBearer
-from jose import JWTError
-
-from app.core.security import verify_access_token
-from app.db.session import get_db
+from sqlalchemy.ext.asyncio import AsyncSession
+from app.core.security import verify_access_token, oauth2_scheme
 from app.models.user import User
+from app.db.session import get_db
+from sqlalchemy import select
 
-oauth2_scheme = OAuth2PasswordBearer(tokenUrl="auth/login")
-
-async def get_current_user(token: str = Depends(oauth2_scheme), db=Depends(get_db)) -> User:
+async def get_current_user(
+        token: str = Depends(oauth2_scheme),
+        db: AsyncSession = Depends(get_db)
+):
     try:
         token_data = verify_access_token(token)
-    except JWTError:
+    except Exception:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid or expired token",
-            headers={"WWW-Authenticate": "Bearer"},
         )
 
-    user = await db.get(User, token_data.user_id)
-    if user is None:
-        raise HTTPException(status_code=404, detail="User not found")
+    result = await db.execute(select(User).where(User.id == token_data.user_id))
+    user = result.scalars().first()
+
+    if not user:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="User not found",
+        )
 
     return user

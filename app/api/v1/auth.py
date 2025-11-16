@@ -1,4 +1,5 @@
 from fastapi import APIRouter, Depends
+from fastapi.security import OAuth2PasswordRequestForm
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.schemas.token import TokenResponse
@@ -20,4 +21,16 @@ async def login(user_in: UserLogin, db: AsyncSession = Depends(get_db)):
         "access_token": result["access_token"],
         "refresh_token": result["refresh_token"],
         "user": result["user"]
+    }
+
+@router.post("/login-form")
+async def login_form(
+    form_data: OAuth2PasswordRequestForm = Depends(),
+    db: AsyncSession = Depends(get_db)
+):
+    result = await UserService.login_user(form_data.username, form_data.password, db)
+    return {
+        "access_token": result["access_token"],
+        "refresh_token": result["refresh_token"],
+        "token_type": "bearer"
     }
