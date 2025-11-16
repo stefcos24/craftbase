@@ -27,7 +27,7 @@ class UserService:
         await db.commit()
         await db.refresh(user)
 
-        token = create_access_token({"sub": user.email})
+        token = create_access_token({"sub": str(user.id)})
         return {"user": user, "token": token}
 
     @staticmethod
@@ -39,8 +39,8 @@ class UserService:
                 status_code=status.HTTP_401_UNAUTHORIZED,
                 detail="Invalid email or password",
             )
-        access_token = create_access_token({"sub": user.email})
-        refresh_token = create_refresh_token({"sub": user.email})
+        access_token = create_access_token({"sub": str(user.id)})
+        refresh_token = create_refresh_token({"sub": str(user.id)})
 
         return {
             "user": user,

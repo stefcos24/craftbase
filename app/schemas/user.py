@@ -1,3 +1,5 @@
+from uuid import UUID
+
 from pydantic import BaseModel, EmailStr, constr
 from typing import Literal
 
@@ -21,6 +23,6 @@ class UserLogin(BaseModel):
 
 
 class UserOut(UserBase):
-    id: int
+    id: UUID
 
     model_config = {"from_attributes": True}

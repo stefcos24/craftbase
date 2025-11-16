@@ -1,11 +1,15 @@
 import hashlib
 from datetime import datetime, timedelta
+
+from fastapi.security import OAuth2PasswordBearer
 from passlib.context import CryptContext
 from jose import jwt, JWTError
 from app.core.config import settings
 from app.schemas.token import TokenData
 
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl=f"/api/v1/auth/login-form")
 
 def hash_password(password: str) -> str:
     """Hash a password safely, with pre-hashing for long inputs."""
