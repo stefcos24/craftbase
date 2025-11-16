@@ -1,4 +1,6 @@
 import asyncio
+import uuid
+
 import pytest
 import pytest_asyncio
 from httpx import AsyncClient, ASGITransport
@@ -55,14 +57,18 @@ async def client():
 
 @pytest.fixture
 def create_test_user(db_session: AsyncSession):
-    """Fixture that returns a function for creating test users."""
+    """Fixture that returns a function for creating test users with unique emails."""
     async def _create_user(
-        email: str = "user@example.com",
+        *,
+        email: str | None = None,
         password: str = "password123",
         first_name: str = "Test",
         last_name: str = "User",
         role: str = "customer",
     ):
+        if email is None:
+            email = f"user-{uuid.uuid4()}@example.com"
+
         user = User(
             email=email,
             password=hash_password(password),
@@ -70,6 +76,7 @@ def create_test_user(db_session: AsyncSession):
             last_name=last_name,
             role=role,
         )
+
         db_session.add(user)
         await db_session.commit()
         await db_session.refresh(user)

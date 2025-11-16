@@ -1,4 +1,4 @@
-local_run:
+local-run:
 	fastapi dev app/main.py
 
 build:
@@ -9,6 +9,9 @@ up:
 
 down:
 	docker-compose down -d
+
+run-tests:
+	uv run pytest -v
 
 lint:
 	ruff app tests

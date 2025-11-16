@@ -1,3 +1,5 @@
+import uuid
+
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -49,7 +51,7 @@ async def get_all_users(
 
 @router.put("/{user_id}", response_model=ProfileOut)
 async def update_user(
-    user_id: str,
+    user_id: uuid.UUID,
     profile_data: ProfileUpdate,
     db: AsyncSession = Depends(get_db),
     current_user=Depends(get_current_user),

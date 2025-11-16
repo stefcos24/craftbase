@@ -1,3 +1,5 @@
+import uuid
+
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select, update
 from sqlalchemy.exc import SQLAlchemyError
@@ -14,7 +16,7 @@ class ProfileService:
         return result.scalars().first()
 
     @staticmethod
-    async def update_user_profile(db: AsyncSession, user_id: str, profile_data: ProfileUpdate):
+    async def update_user_profile(db: AsyncSession, user_id: uuid.UUID, profile_data: ProfileUpdate):
         """Update the current user's profile details."""
         try:
             result = await db.execute(select(User).where(User.id == user_id))
@@ -41,6 +43,6 @@ class ProfileService:
         return result.scalars().all()
 
     @staticmethod
-    async def update_other_user(db: AsyncSession, user_id: str, profile_data: ProfileUpdate):
+    async def update_other_user(db: AsyncSession, user_id: uuid.UUID, profile_data: ProfileUpdate):
         """Admin: update another user's profile."""
         return await ProfileService.update_user_profile(db, user_id, profile_data)
