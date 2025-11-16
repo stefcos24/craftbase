@@ -8,6 +8,7 @@ from app.db.session import get_db
 from app.schemas.profiles import ProfileOut, ProfileUpdate
 from app.services.profile_service import ProfileService
 from app.core.enums import UserRole
+from app.core.rbac import require_roles
 
 router = APIRouter(prefix="/profile", tags=["Users"])
 
@@ -40,12 +41,9 @@ async def update_my_profile(
 @router.get("/", response_model=list[ProfileOut])
 async def get_all_users(
     db: AsyncSession = Depends(get_db),
-    current_user=Depends(get_current_user),
+    _=Depends(require_roles(UserRole.ADMIN)),
 ):
     """List all users."""
-    if current_user.role != UserRole.ADMIN.value:
-        raise HTTPException(status_code=403, detail="Not authorized")
-
     return await ProfileService.get_all_users(db)
 
 
@@ -54,11 +52,9 @@ async def update_user(
     user_id: uuid.UUID,
     profile_data: ProfileUpdate,
     db: AsyncSession = Depends(get_db),
-    current_user=Depends(get_current_user),
+    _=Depends(require_roles(UserRole.ADMIN)),
 ):
-    """ Update another user's profile."""
-    if current_user.role != UserRole.ADMIN.value:
-        raise HTTPException(status_code=403, detail="Not authorized")
+    """Admin: update another user's profile."""
 
     user = await ProfileService.update_other_user(db, user_id, profile_data)
     if not user:
