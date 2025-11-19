@@ -48,6 +48,9 @@ def upgrade() -> None:
         column("is_superuser", Boolean),
         column("created_at", DateTime),
         column("updated_at", DateTime),
+        column("deactivated_at", DateTime),
+        column("deleted_at", DateTime),
+        column("is_deleted", Boolean),
     )
 
     op.bulk_insert(
@@ -64,6 +67,9 @@ def upgrade() -> None:
                 "is_superuser": True,
                 "created_at": now,
                 "updated_at": now,
+                "deactivated_at": None,
+                "deleted_at": None,
+                "is_deleted": False,
             }
         ]
     )
