@@ -36,6 +36,15 @@ def upgrade() -> None:
     )
     op.create_index(op.f('ix_users_email'), 'users', ['email'], unique=True)
     op.create_index(op.f('ix_users_id'), 'users', ['id'], unique=True)
+    op.add_column('users',
+                  sa.Column('deactivated_at', sa.DateTime(timezone=True),
+                            nullable=True))
+    op.add_column('users', sa.Column('deleted_at', sa.DateTime(timezone=True),
+                                     nullable=True))
+    op.add_column('users',
+                  sa.Column('is_deleted', sa.Boolean(), nullable=False,
+                            server_default='false'))
+
     # ### end Alembic commands ###
 
 
